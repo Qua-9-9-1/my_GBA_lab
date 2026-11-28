@@ -1,0 +1,40 @@
+# Git ignore file for GBA Lab project
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+ENV/
+
+# C / C++ & GBA bare-metal artifacts
+*.o
+*.a
+*.so
+*.elf
+*.gba
+*.sav
+*.d
+*.map
+build/
+bin/
+cmake-build-*/
+.cache/
+
+# IDE & Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
