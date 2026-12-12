@@ -30,6 +30,10 @@ bin/
 cmake-build-*/
 .cache/
 
+# GBA BIOS dumps
+*bios*.bin
+*BIOS*.bin
+
 # IDE & Editor files
 .vscode/
 .idea/

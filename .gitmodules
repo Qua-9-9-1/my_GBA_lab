@@ -1,0 +1,4 @@
+[submodule "ayyboy"]
+	path = ayyboy
+	url = https://github.com/YannMagnin/ayyboy-advance
+	branch = dev
