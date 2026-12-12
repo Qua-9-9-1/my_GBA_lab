@@ -13,6 +13,8 @@ def main():
         )
         return 1
 
+    from cartridge.cli.build import build_cmd
+    from cartridge.cli.emu import emu_cmd
     from cartridge.cli.hdr import hdr_group
 
     @click.group()
@@ -24,6 +26,8 @@ def main():
         """
 
     cli.add_command(hdr_group, name="hdr")
+    cli.add_command(build_cmd, name="build")
+    cli.add_command(emu_cmd, name="emu")
     cli()
     return 0
 
