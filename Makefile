@@ -25,9 +25,14 @@ ARCH_FLAGS	:= -mcpu=arm7tdmi -mlittle-endian
 ASFLAGS		:= $(ARCH_FLAGS) -MMD -MP
 LDFLAGS		:= $(ARCH_FLAGS) -nostdlib -T $(LINKER_SCRIPT)
 
-.PHONY: all clean fclean re
+EMU_FLAGS	?= -s
+
+.PHONY: all clean fclean re emu
 
 all: $(ROM)
+
+emu: $(ROM)
+	$(CARTRIDGE) emu -r $(ROM) $(EMU_FLAGS)
 
 $(ROM): $(BIN)
 	$(CARTRIDGE) hdr gen -b $< -o $@
