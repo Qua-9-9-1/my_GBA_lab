@@ -25,7 +25,10 @@ dev = [
 ]
 
 [project.scripts]
-cartridge = "cartridge.cli.entry:cli"
+cartridge = "cartridge.cli.entry:main"
+
+[tool.setuptools.packages.find]
+include = ["cartridge*"]
 
 # Ruff Configuration (Fast Linter and Formatter)
 [tool.ruff]
