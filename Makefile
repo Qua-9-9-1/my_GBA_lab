@@ -1,6 +1,6 @@
 # GBA Lab - bare-metal ROM build
 #
-# chain: boot/*.S --(gcc -c)--> build/*.o --(gcc + gba.ld)--> .elf
+# chain: boot/*.S + src/*.c --(gcc -c)--> build/*.o --(gcc + gba.ld)--> .elf
 #        --(objcopy)--> .bin --(cartridge hdr gen)--> .gba
 
 NAME		:= gba_lab
@@ -13,8 +13,9 @@ PYTHON		?= python
 CARTRIDGE	:= $(PYTHON) -m cartridge
 
 LINKER_SCRIPT	:= linker/gba.ld
-SRCS		:= $(wildcard boot/*.S)
-OBJS		:= $(SRCS:%.S=$(BUILD_DIR)/%.o)
+SRCS_ASM	:= $(wildcard boot/*.S)
+SRCS_C		:= src/main.c
+OBJS		:= $(SRCS_ASM:%.S=$(BUILD_DIR)/%.o) $(SRCS_C:%.c=$(BUILD_DIR)/%.o)
 DEPS		:= $(OBJS:.o=.d)
 
 ELF		:= $(BUILD_DIR)/$(NAME).elf
@@ -23,6 +24,7 @@ ROM		:= $(BUILD_DIR)/$(NAME).gba
 
 ARCH_FLAGS	:= -mcpu=arm7tdmi -mlittle-endian
 ASFLAGS		:= $(ARCH_FLAGS) -MMD -MP
+CFLAGS		:= $(ARCH_FLAGS) -ffreestanding -Wall -Wextra -MMD -MP
 LDFLAGS		:= $(ARCH_FLAGS) -nostdlib -T $(LINKER_SCRIPT)
 
 EMU_FLAGS	?= -s
@@ -46,6 +48,10 @@ $(ELF): $(OBJS) $(LINKER_SCRIPT)
 $(BUILD_DIR)/%.o: %.S
 	@mkdir -p $(dir $@)
 	$(CC) $(ASFLAGS) -c $< -o $@
+
+$(BUILD_DIR)/%.o: %.c
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
 	rm -f $(OBJS) $(DEPS) $(ELF) $(BIN)
