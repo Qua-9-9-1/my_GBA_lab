@@ -24,7 +24,7 @@ ROM		:= $(BUILD_DIR)/$(NAME).gba
 
 ARCH_FLAGS	:= -mcpu=arm7tdmi -mlittle-endian
 ASFLAGS		:= $(ARCH_FLAGS) -MMD -MP
-CFLAGS		:= $(ARCH_FLAGS) -ffreestanding -Wall -Wextra -MMD -MP
+CFLAGS		:= $(ARCH_FLAGS) -ffreestanding -Wall -Wextra -Iinclude -MMD -MP
 LDFLAGS		:= $(ARCH_FLAGS) -nostdlib -T $(LINKER_SCRIPT)
 
 EMU_FLAGS	?= -s
