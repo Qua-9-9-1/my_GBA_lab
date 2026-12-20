@@ -1,4 +1,4 @@
-.text
+.section .bootstrap, "ax"
 .global _bootstrap
 
 _bootstrap:

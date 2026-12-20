@@ -13,6 +13,7 @@ MEMORY {
 /* Store the code in the ROM */
 SECTIONS {
     .text : {
+        KEEP(*(.bootstrap));
         KEEP(*(.text));
     } > rom
 }
